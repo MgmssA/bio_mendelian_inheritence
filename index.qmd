@@ -1,0 +1,124 @@
+{{< include _includes/_front_matter.qmd >}}
+{{< include _includes/_init_fontawesome.qmd >}} 
+{{< include _includes/_katex_macros.qmd >}} 
+{{< include _includes/_r_themes.qmd >}}
+
+```{ojs}
+//| eval: true
+//| echo: false
+//| output: false
+//| results: hide
+
+import {tex} from "@observablehq/tex"
+
+function makeGametes(parent) {
+    return parent.split('');
+}
+
+function crossParents(parent1, parent2) {
+    let gametes1 = makeGametes(parent1);
+    let gametes2 = makeGametes(parent2);
+    let offspring = Array.from({length: gametes1.length * gametes2.length}, () => ({
+        gamete1: null,
+        gamete2: null,
+        offspring: null
+    }));
+    let offspringIndex = 0;
+    for (let index1 = 0; index1 < gametes1.length; index1++) {
+        for (let index2 = 0; index2 < gametes2.length; index2++) {
+            offspring[offspringIndex] = {
+                gamete1: gametes1[index1],
+                gamete2: gametes2[index2],
+                offspring: gametes1[index1] + gametes2[index2]
+            };
+            offspringIndex++;     
+        }
+    }
+    return offspring;
+}
+
+// parent1 = "Aa";
+// parent2 = "Bb";
+
+```
+
+## Column
+
+::: {.card .flow title="Elterngeneration"}
+
+```{ojs}
+//| output: true
+//| flow: true
+
+viewof parent1 = Inputs.text({
+    label: "Allele des Elternteils 1",
+    value: "Aa",
+    placeholder: "Gib hier die Allele ein",
+    spellcheck: false,
+    pattern: "[a-zA-Z]{2}",
+    minlength: 2,
+    maxlength: 2,
+    required: true
+})
+
+```
+
+```{ojs}
+//| output: true
+//| flow: true
+
+viewof parent2 = Inputs.text({
+    label: "Allele des Elternteils 2",
+    value: "Bb",
+    placeholder: "Gib hier die Allele ein",
+    spellcheck: false,
+    pattern: "[a-zA-Z]{2}",
+    minlength: 2,
+    maxlength: 2,
+    required: true
+})
+
+```
+
+:::
+
+::: {.card .flow title="Gameten"}
+
+Eltern 1:
+
+```{ojs}
+//| output: true
+//| flow: true
+
+gametes1 = makeGametes(parent1);
+gametes1
+
+```
+
+Eltern 2:
+
+```{ojs}
+//| output: true
+//| flow: true
+
+gametes2 = makeGametes(parent2);
+gametes2
+
+```
+
+:::
+
+::: {.card .flow title="Nachkommen"}
+
+```{ojs}
+//| output: true
+//| flow: true
+
+offspring = crossParents(parent1, parent2);
+offspring
+
+```
+
+:::
+
+
