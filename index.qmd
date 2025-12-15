@@ -9,7 +9,7 @@
 //| output: false
 //| results: hide
 
-import {tex} from "@observablehq/tex"
+// import {tex} from "@observablehq/tex"
 
 function makeGametes(parent) {
     return parent.split('');
